@@ -1,0 +1,14 @@
+{
+  "name": "vetkit",
+  "owner": { "name": "xiaoyuzhou21" },
+  "metadata": {
+    "description": "vet 系预检技能的自托管市场 / Self-hosted marketplace for the vet preflight skills (pipefit / unpackvet / sendvet / allowvet / svgvet / mojivet / ingestvet)."
+  },
+  "plugins": [
+    {
+      "name": "vetkit",
+      "source": "./",
+      "description": "Eight preflight skills: check archives, Office files, SVGs and CSVs, audit agent allowlists, lint skill packs, and package files for agents — before sending, extracting, ingesting, or trusting. 发送/解压/喂 agent/信任之前先预检。"
+    }
+  ]
+}

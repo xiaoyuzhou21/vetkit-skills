@@ -1,0 +1,10 @@
+{
+  "name": "vetkit",
+  "displayName": "vetkit 预检技能包 / vetkit preflight skills",
+  "version": "0.1.1",
+  "description": "Preflight checks your agent runs before it sends, extracts, ingests, or trusts something: eight skills teaching when and how to run the *vet / pipefit CLIs, how to read their JSON and exit codes, and when to stop and ask. 中文：发送、解压、喂给 agent、信任之前先预检的八个技能。",
+  "author": { "name": "xiaoyuzhou21" },
+  "homepage": "https://github.com/xiaoyuzhou21/vetkit-skills",
+  "repository": "https://github.com/xiaoyuzhou21/vetkit-skills",
+  "license": "MIT"
+}

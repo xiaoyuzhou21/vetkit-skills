@@ -57,6 +57,17 @@ Each skill is a single self-contained `SKILL.md`.
 > github.com/xiaoyuzhou21/vetkit-skills with `npx skills add
 > xiaoyuzhou21/vetkit-skills`, then install the CLIs for the skills I picked.”
 
+## Claude Code plugin marketplace
+
+This repo is also a self-hosted Claude Code plugin marketplace (`.claude-plugin/marketplace.json` + `plugin.json`, plugin name `vetkit`):
+
+```sh
+claude plugin marketplace add xiaoyuzhou21/vetkit-skills
+claude plugin install vetkit@vetkit
+```
+
+That installs all eight skills as one plugin. The CLIs themselves still install separately (each skill says how, and stops instead of faking a check when its CLI is missing).
+
 ## The skills
 
 | Skill | Run it before… | CLI |

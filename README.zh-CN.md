@@ -63,6 +63,17 @@ npx skills add xiaoyuzhou21/vetkit-skills --list   # 只看清单不安装
 > 从 github.com/xiaoyuzhou21/vetkit-skills 安装 vetkit 技能，
 > 然后把我选的技能对应的 CLI 也装上。」
 
+## Claude Code 插件市场
+
+本仓同时是自托管的 Claude Code 插件市场（`.claude-plugin/marketplace.json` + `plugin.json`，插件名 `vetkit`）：
+
+```sh
+claude plugin marketplace add xiaoyuzhou21/vetkit-skills
+claude plugin install vetkit@vetkit
+```
+
+一条命令装齐八个技能。CLI 本体仍需单独安装（每个技能里写了装法；CLI 缺失时技能会停下说明，不会假装检查过）。
+
 ## 技能清单
 
 | 技能 | 什么时候跑 | 工具仓 |
