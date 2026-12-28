@@ -1,6 +1,6 @@
 ---
 name: pipefit
-description: Check whether a CLI is agent-friendly and validate/pack agent skill folders. Use when the user asks to audit a CLI for agent or CI use, add a CI quality gate for a CLI, generate a score badge, or validate, pack, or verify a skill folder before sharing it.
+description: Lint Claude Code / Codex skill folders, audit why installed skills/MCP never trigger (listing visibility), and check whether a CLI is agent-friendly. Use when the user asks to validate, pack, or verify a skill folder, diagnose a skill that does not trigger or MCP token cost, audit a CLI for agent or CI use, or generate a score badge.
 ---
 
 # pipefit
@@ -37,7 +37,7 @@ pipefit mcp                        # MCP server over stdio (probe_cli tool)
 ## Validate / pack / verify a skill folder
 
 ```sh
-pipefit skill validate <dir> [--json]
+pipefit skill validate <dir>... [--json] [--strict]   # many dirs OK; --strict: warnings also fail
 pipefit skill pack <dir> --out <name>.zip   # deterministic, embedded SHA-256 manifest
 pipefit skill verify <name>.zip
 ```
@@ -50,6 +50,23 @@ pipefit skill verify <name>.zip
   byte-identical ZIP; it prints the archive SHA-256.
 - `verify` re-checks CRCs and manifest hashes and rejects
   path-traversal entries. Hash match proves integrity, not trust.
+
+## Describe: installed but never triggers?
+
+```sh
+pipefit describe check [--path <dir>] [--json]   # one-screen listing bill
+pipefit describe simulate --agent codex --context 200k
+pipefit describe mcp [--probe]                   # MCP token bill
+pipefit describe stress <skill> --installed 15,30,60
+```
+
+- Simulates the skill listing Claude Code / Codex actually see
+  (truncated / name-only / omitted, lost trigger words) plus the
+  estimated per-turn MCP tool-definition bill. Read-only, offline;
+  configured MCP commands run only behind explicit `--probe`.
+- Config secrets are always redacted (presence/counts only).
+- Visibility simulation under documented rules — not a trigger
+  guarantee. Exit 0 clean/degraded, 1 findings, 2 usage error.
 
 <!-- vetkit-skills: generated footer, do not edit by hand -->
 
@@ -73,4 +90,4 @@ the procedure above is synced from
 
 ## 中文速览
 
-检查一个 CLI 对 agent/CI 是否友好（无 TTY、stdin 关闭、管道输出下探测打分 0-100 并给修复建议），也能校验/确定性打包/验证技能文件夹。命令 `pipefit probe <命令> --json`、`pipefit skill validate <目录>`；退出码 0 通过、1 检查或门禁失败、2 用法错误。低分只代表为人优先设计，不要贬低工具或作者。
+Claude Code / Codex 技能包 lint：pipefit skill validate <目录> 体检技能文件夹（frontmatter/触发描述/引用/危险指令/上下文预算），pipefit describe check 看清单可见性（原 descfit 已并入：截断/只剩名字/省略/触发词丢失/MCP token 账单），也能给 CLI 打 agent 友好分 pipefit probe <命令> --json。退出码 0 通过、1 有发现或门禁失败、2 用法错误。低分只代表为人优先设计，不要贬低工具或作者。

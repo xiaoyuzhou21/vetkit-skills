@@ -1,7 +1,7 @@
 # vetkit-skills
 
 **Preflight checks your agent runs before it sends, extracts, ingests, or
-trusts something.** Eight [Agent Skills](https://agentskills.io) that teach
+trusts something.** Eight [Agent Skills](https://agentskills.io) (descfit has been merged into pipefit and its repo archived; it remains as a redirect skill pointing at `pipefit describe`) that teach
 Claude Code, Codex, Cursor and other skill-aware agents when and how to run
 the `*vet` / `pipefit` Rust CLIs: the exact command, how to read the JSON,
 what each exit code means, and when to stop and ask you instead.
@@ -67,8 +67,8 @@ Each skill is a single self-contained `SKILL.md`.
 | [mojivet](skills/mojivet/SKILL.md) | opening a Chinese CSV in Excel/WPS or sending it — GBK mojibake, long-number truncation, formula injection | [mojivet](https://github.com/xiaoyuzhou21/mojivet) |
 | [svgvet](skills/svgvet/SKILL.md) | committing/inlining an AI-generated or untrusted SVG — security + quality two-axis report | [svgvet](https://github.com/xiaoyuzhou21/svgvet) |
 | [allowvet](skills/allowvet/SKILL.md) | trusting a coding-agent allowlist — simulate 28 dangerous commands against Claude Code / Codex / Cursor rules | [allowvet](https://github.com/xiaoyuzhou21/allowvet) |
-| [descfit](skills/descfit/SKILL.md) | blaming a skill/MCP that never triggers — simulate the listing the agent actually sees (truncation, omission, token bill) | [descfit](https://github.com/xiaoyuzhou21/descfit) |
-| [pipefit](skills/pipefit/SKILL.md) | shipping a CLI agents must drive — agent-friendliness score 0–100; also validates/packs skill folders | [pipefit](https://github.com/xiaoyuzhou21/pipefit) |
+| [descfit → pipefit describe](skills/descfit/SKILL.md) | merged & archived: blaming a skill/MCP that never triggers — run `pipefit describe check` to simulate the listing the agent actually sees (truncation, omission, token bill) | [pipefit](https://github.com/xiaoyuzhou21/pipefit) |
+| [pipefit](skills/pipefit/SKILL.md) | the main line: lint Claude Code / Codex skill packs (validate/pack skill folders + describe listing visibility); also scores CLI agent-friendliness 0–100 | [pipefit](https://github.com/xiaoyuzhou21/pipefit) |
 
 Every skill follows the same contract: **prefer `--json`, branch on the
 exit code** (`0` proceed · `1` findings, stop and report · `2` the check
@@ -83,7 +83,7 @@ Each `SKILL.md` ends with its own install section. In short:
 
 ```sh
 cargo install sendvet unpackvet ingestvet mojivet svgvet allowvet pipefit
-cargo install --git https://github.com/xiaoyuzhou21/descfit --locked  # not on crates.io yet
+# descfit is merged into pipefit (pipefit describe); no separate install
 ```
 
 No Rust toolchain? Every tool repo publishes prebuilt Linux/macOS/Windows

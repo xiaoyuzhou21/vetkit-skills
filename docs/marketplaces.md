@@ -19,7 +19,7 @@ personally.
 | skills.sh / Vercel skills directory | GitHub account; listing appears via `npx skills` installs | No separate submission form found; drive installs first |
 | Anthropic / Claude plugin marketplace | Anthropic account + plugin submission/review | Skills would need repackaging as a Claude Code plugin (`.claude-plugin/plugin.json`) |
 | Cursor marketplace / rules directory | Cursor account | Cursor consumes skills/rules via its own directory submission |
-| Smithery / MCP registries (for the tools' `mcp` modes) | Account + server listing per tool | Applies to mojivet/svgvet/allowvet/descfit/pipefit MCP modes, not the skills themselves |
+| Smithery / MCP registries (for the tools' `mcp` modes) | Account + server listing per tool | Applies to mojivet/svgvet/allowvet/pipefit MCP modes (descfit merged into pipefit describe, repo archived), not the skills themselves |
 | awesome-claude-skills and similar lists | GitHub PR from maintainer account | A PR is a public act under your name; left for you to approve/send |
 
 中文：上面“需要登录”的渠道都没有替你注册；要上哪个你点头，

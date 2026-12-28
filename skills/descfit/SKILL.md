@@ -1,21 +1,27 @@
 ---
 name: descfit
-description: Audit why an installed skill or MCP server never triggers. Use when a skill does not trigger, when checking skill description truncation, listing budget, name-only or omitted skills, lost trigger words, duplicate skill/MCP names, or MCP tool-definition token cost per turn.
+description: Audit why an installed skill or MCP server never triggers, via pipefit describe (descfit was merged into pipefit and its repo archived). Use when a skill does not trigger, when checking skill description truncation, listing budget, name-only or omitted skills, lost trigger words, duplicate skill/MCP names, or MCP tool-definition token cost per turn.
 ---
 
-# descfit
+# descfit → pipefit describe
 
-Simulate the skill listing the agent actually sees, offline, before blaming
-the description wording.
+`descfit` has been merged into
+[pipefit](https://github.com/xiaoyuzhou21/pipefit) as the `describe`
+subcommand, and the standalone descfit repo is archived. This skill is
+kept as a redirect so existing installs keep triggering; run the
+`pipefit describe` commands below instead of any `descfit` binary.
+
+Simulate the skill listing the agent actually sees, offline, before
+blaming the description wording.
 
 ## Run
 
 ```bash
-descfit check                 # one-screen bill, Claude Code + Codex
-descfit check --path <dir>    # scan a specific skills/config directory
-descfit simulate --agent codex --context 200k
-descfit mcp                   # MCP bill (estimate from config)
-descfit stress <skill-dir> --installed 15,30,60
+pipefit describe check                 # one-screen bill, Claude Code + Codex
+pipefit describe check --path <dir>    # scan a specific skills/config directory
+pipefit describe simulate --agent codex --context 200k
+pipefit describe mcp                   # MCP bill (estimate from config)
+pipefit describe stress <skill-dir> --installed 15,30,60
 ```
 
 Add `--json` for machine-readable output. Exit 1 means findings
@@ -35,28 +41,33 @@ Add `--json` for machine-readable output. Exit 1 means findings
 
 Visibility simulation under 2026-12 public rules, not a trigger-rate
 guarantee. Read-only and offline by default; never run configured MCP
-commands without explicit user approval.
+commands without explicit user approval. Config secrets are always
+redacted (presence/counts only).
 
-<!-- vetkit-skills: generated footer, do not edit by hand -->
+<!-- vetkit-skills: redirect shim, descfit merged into pipefit describe; not synced from the archived descfit repo -->
 
 ## Install the CLI / 安装 CLI
 
-If `descfit` is not on `PATH`, install it before running the procedure
+If `pipefit` is not on `PATH`, install it before running the procedure
 above — do not silently skip the check because the binary is missing.
 Tell the user what you are installing, then pick one:
 
 ```sh
-cargo install --git https://github.com/xiaoyuzhou21/descfit --locked
+cargo install pipefit   # crates.io
 ```
 
 Or download a prebuilt binary (Linux/macOS/Windows) from
-<https://github.com/xiaoyuzhou21/descfit/releases> and verify it against
-that release's `SHA256SUMS.txt`. Confirm with `descfit --version`.
+<https://github.com/xiaoyuzhou21/pipefit/releases> and verify it against
+that release's `SHA256SUMS.txt`. Confirm with `pipefit --version`.
 
 This skill is part of [vetkit-skills](https://github.com/xiaoyuzhou21/vetkit-skills);
-the procedure above is synced from
-<https://github.com/xiaoyuzhou21/descfit>.
+the procedure now lives in pipefit's `describe` subcommand
+(<https://github.com/xiaoyuzhou21/pipefit>), which absorbed descfit.
 
 ## 中文速览
 
-装了技能/MCP 却不触发时，先离线模拟 agent 实际看到的技能清单：描述被截断、只剩名字、被整体省略、触发词丢失、MCP 工具定义每轮的 token 账单。命令 `descfit check --json`；退出码 0 无发现、1 有发现、2 用法错误。默认只读离线；--probe 会真的启动已配置的 MCP 服务器，必须先经用户同意。
+descfit 已合并进 pipefit（原仓归档），本技能保留为跳转：装了技能/MCP
+却不触发时，用 `pipefit describe check` 离线模拟 agent 实际看到的技能
+清单：描述被截断、只剩名字、被整体省略、触发词丢失、MCP 工具定义
+每轮的 token 账单。退出码 0 无发现、1 有发现、2 用法错误。默认只读
+离线；--probe 会真的启动已配置的 MCP 服务器，必须先经用户同意。

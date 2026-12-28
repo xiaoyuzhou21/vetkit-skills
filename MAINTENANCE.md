@@ -13,6 +13,11 @@ tweaks in `REPLACEMENTS`, and appends a generated footer
 改规程去上游仓改，然后在这里跑同步。中文速览和安装段在
 `scripts/manifest.json` 里维护。
 
+Exception: `skills/descfit/SKILL.md` is a hand-maintained redirect shim —
+descfit was merged into pipefit (`pipefit describe`) and its repo
+archived, so it is no longer in the sync manifest. 例外：descfit 已并入
+pipefit、原仓归档，该技能是手工维护的跳转页，不在同步清单里。
+
 ## Routine
 
 ```sh

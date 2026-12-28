@@ -1,7 +1,7 @@
 # vetkit-skills（中文说明）
 
 **让 agent 在发送、解压、喂数据、信任配置之前，先跑一遍体检。**
-这里是 8 个 [Agent Skills](https://agentskills.io)，教 Claude Code、Codex、
+这里是 8 个 [Agent Skills](https://agentskills.io)（其中 descfit 已合并进 pipefit、原仓归档，保留为指向 `pipefit describe` 的跳转技能），教 Claude Code、Codex、
 Cursor 等支持技能的 agent：什么时候该跑 `*vet` / `pipefit` 这组 Rust
 命令行工具、具体命令是什么、JSON 报告怎么读、每个退出码是什么意思、
 什么情况下必须停下来问你。
@@ -73,8 +73,8 @@ npx skills add xiaoyuzhou21/vetkit-skills --list   # 只看清单不安装
 | [mojivet](skills/mojivet/SKILL.md) | 中文 CSV 进 Excel/WPS 或发给别人前：GBK 乱码、长数字截断、公式注入 | [mojivet](https://github.com/xiaoyuzhou21/mojivet) |
 | [svgvet](skills/svgvet/SKILL.md) | AI 生成或来历不明的 SVG 入库/内联前：安全 + 质量双轴审查 | [svgvet](https://github.com/xiaoyuzhou21/svgvet) |
 | [allowvet](skills/allowvet/SKILL.md) | 信任编码 agent 的权限放行规则前：28 条危险命令模拟 Claude Code / Codex / Cursor 规则 | [allowvet](https://github.com/xiaoyuzhou21/allowvet) |
-| [descfit](skills/descfit/SKILL.md) | 技能/MCP 装了却不触发时：离线模拟 agent 实际看到的技能清单（截断/省略/token 账单） | [descfit](https://github.com/xiaoyuzhou21/descfit) |
-| [pipefit](skills/pipefit/SKILL.md) | 发布要给 agent 用的 CLI 前：agent 友好度打分 0–100；也能校验/打包技能文件夹 | [pipefit](https://github.com/xiaoyuzhou21/pipefit) |
+| [descfit → pipefit describe](skills/descfit/SKILL.md) | 已合并归档：技能/MCP 装了却不触发时，用 `pipefit describe check` 离线模拟 agent 实际看到的技能清单（截断/省略/token 账单） | [pipefit](https://github.com/xiaoyuzhou21/pipefit) |
+| [pipefit](skills/pipefit/SKILL.md) | 主线：Claude Code / Codex 技能包 lint（校验/打包技能文件夹 + describe 清单可见性）；也能给 CLI 打 agent 友好分 0–100 | [pipefit](https://github.com/xiaoyuzhou21/pipefit) |
 
 所有技能同一套约定：**优先 `--json`，按退出码分支**
 （`0` 可继续 · `1` 有发现，停下报告 · `2` 检查根本没跑成，
@@ -88,7 +88,7 @@ npx skills add xiaoyuzhou21/vetkit-skills --list   # 只看清单不安装
 
 ```sh
 cargo install sendvet unpackvet ingestvet mojivet svgvet allowvet pipefit
-cargo install --git https://github.com/xiaoyuzhou21/descfit --locked  # 还没上 crates.io
+# descfit 已并入 pipefit（pipefit describe），不用再单独装
 ```
 
 没有 Rust 工具链？每个工具仓的 GitHub Releases 页都有预编译的
