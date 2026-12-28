@@ -8,7 +8,40 @@ Cursor 等支持技能的 agent：什么时候该跑 `*vet` / `pipefit` 这组 R
 
 English: [README.md](README.md)。
 
-## 安装技能（一句话）
+## 安装技能（一键 / 一句话 / 手动下载）
+
+**一键安装**（不用 Node，自动校验 SHA256，装进已有的
+`~/.claude/skills` 与 `~/.agents/skills`）：
+
+```sh
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/xiaoyuzhou21/vetkit-skills/main/install.sh | sh
+```
+
+```powershell
+# Windows PowerShell
+irm https://raw.githubusercontent.com/xiaoyuzhou21/vetkit-skills/main/install.ps1 | iex
+```
+
+> 不放心 `curl | sh` 很正常：脚本很短，先打开 [install.sh](install.sh)
+> 看完再跑；或按下面手动下载表来。只装某几个：
+> `./install.sh ~/.claude/skills sendvet unpackvet`。
+
+**手动下载**（到 [Releases](https://github.com/xiaoyuzhou21/vetkit-skills/releases)
+找最新版，对照 `SHA256SUMS.txt` 校验）：
+
+| 下载这个 | 适合谁 | 怎么装 |
+|---|---|---|
+| `vetkit-skills-v*.zip` | 所有人（技能包本体） | 解压后运行包里的 `install.sh`，或把 `skills/<名字>` 拷进技能目录 |
+| `install.sh` | macOS / Linux | `sh install.sh`（自动下载+校验+安装） |
+| `install.ps1` | Windows | PowerShell 里运行（同上） |
+
+**为什么没有桌面 App？** 技能是给 agent 读的指令文件（每个技能一个
+`SKILL.md`），装进 agent 的 skills 目录即生效，没有需要人盯着操作的
+界面；做个桌面 App 壳最终还是往 skills 目录写文件，多一层没有收益。
+一键安装脚本就是这个包的安装器。
+
+用 Node 的选择器装（一句话）：
 
 ```sh
 npx skills add xiaoyuzhou21/vetkit-skills

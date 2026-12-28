@@ -10,7 +10,32 @@ what each exit code means, and when to stop and ask you instead.
 
 ## Install the skills / 安装技能
 
-One line, pick the skills you want (interactive picker):
+**One-click install** (no Node needed; verifies SHA256, installs into
+existing `~/.claude/skills` and `~/.agents/skills`):
+
+```sh
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/xiaoyuzhou21/vetkit-skills/main/install.sh | sh
+```
+
+```powershell
+# Windows PowerShell
+irm https://raw.githubusercontent.com/xiaoyuzhou21/vetkit-skills/main/install.ps1 | iex
+```
+
+**Manual download** (latest [Release](https://github.com/xiaoyuzhou21/vetkit-skills/releases),
+verify against `SHA256SUMS.txt`): `vetkit-skills-v*.zip` is the skill
+pack (unzip, run the bundled `install.sh`, or copy `skills/<name>` into
+your skills directory); `install.sh` / `install.ps1` are the standalone
+installers above.
+
+**Why no desktop app?** Skills are instruction files for agents (one
+`SKILL.md` each); they take effect by living in the agent's skills
+directory, and there is no human-facing UI to operate. A desktop shell
+would only write those same files with extra steps, so the one-click
+installer is this package's installer.
+
+Or use the Node picker — one line, pick the skills you want:
 
 ```sh
 npx skills add xiaoyuzhou21/vetkit-skills

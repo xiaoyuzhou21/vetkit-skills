@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-28
+
+- 一键安装器 `install.sh` / `install.ps1`：下载 Release zip、校验
+  SHA256、装进 `~/.claude/skills` 与 `~/.agents/skills`（可指定目录/
+  只装某几个）；README 中英加手动下载表与「为什么没有桌面 App」说明。
+  Release 资产：zip + 两个安装脚本 + SHA256SUMS.txt。
 ## 0.1.0 — 2026-12-28
 
 - Initial collection: 8 skills (sendvet, unpackvet, ingestvet, mojivet,
